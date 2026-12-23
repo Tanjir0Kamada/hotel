@@ -4,9 +4,13 @@
   "description": "Веб-приложение для гостиницы (Express + Firebase + Tailwind)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+  "start": "node server.js",
+  "build:css": "tailwindcss -i ./src/css/input.css -o ./public/css/output.css --minify",
+  "watch:css": "tailwindcss -i ./src/css/input.css -o ./public/css/output.css --watch"
   },
   "dependencies": {
     "express": "^4.19.2"
   }
+
+  
 }
