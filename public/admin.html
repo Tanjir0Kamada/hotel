@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель - Гостиница</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hotel: {
+              light: '#f5efe6',
+              DEFAULT: '#b08968',
+              dark: '#7f5539',
+              accent: '#ddb892'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-hotel-light min-h-screen p-6">
+  <div id="loading" class="text-center text-hotel-dark">Загрузка...</div>
+
+  <div id="noAccess" class="hidden max-w-md mx-auto mt-20 bg-white p-8 rounded-2xl shadow text-center">
+    <h1 class="text-2xl font-bold text-red-600">Нет доступа</h1>
+    <p class="text-gray-600 mt-2">Эта страница только для администраторов.</p>
+    <a href="/" class="inline-block mt-4 text-hotel-dark underline">На главную</a>
+  </div>
+
+  <div id="adminPanel" class="hidden max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-hotel-dark">Управление номерами</h1>
+      <button id="logoutBtn"
+        class="bg-hotel-dark text-white px-4 py-2 rounded-lg hover:bg-hotel">Выйти</button>
+    </div>
+
+    <form id="roomForm" class="bg-white p-6 rounded-2xl shadow mb-6 grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+      <div>
+        <label class="block text-sm mb-1">Номер комнаты</label>
+        <input id="roomNumber" required class="w-full border p-2 rounded-lg" />
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Тип</label>
+        <input id="roomType" required class="w-full border p-2 rounded-lg" />
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Количество мест</label>
+        <input id="capacity" type="number" min="1" required class="w-full border p-2 rounded-lg" />
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Цена за сутки</label>
+        <input id="price" type="number" min="0" required class="w-full border p-2 rounded-lg" />
+      </div>
+      <button type="submit" id="saveBtn" class="bg-hotel text-white py-2 px-4 rounded-lg hover:bg-hotel-dark transition">Добавить</button>
+    </form>
+
+    <div class="bg-white p-6 rounded-2xl shadow">
+      <h2 class="text-xl font-bold text-hotel-dark mb-4">Список номеров</h2>
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b">
+            <th class="py-2">Номер</th>
+            <th>Тип</th>
+            <th>Мест</th>
+            <th>Цена</th>
+            <th class="text-right">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="roomsList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

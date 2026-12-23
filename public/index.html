@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гостиница</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hotel: {
+              light: '#f5efe6',
+              DEFAULT: '#b08968',
+              dark: '#7f5539',
+              accent: '#ddb892'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-hotel-light min-h-screen flex items-center justify-center">
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+    <h1 class="text-2xl font-bold text-hotel-dark mb-6 text-center">Гостиница</h1>
+
+    <div class="flex mb-4">
+      <button id="tabLogin" class="flex-1 py-2 bg-hotel text-white rounded-l-lg">Вход</button>
+      <button id="tabRegister" class="flex-1 py-2 bg-hotel-accent text-hotel-dark rounded-r-lg">Регистрация</button>
+    </div>
+
+    <form id="authForm" class="space-y-4">
+      <input type="email" id="email" placeholder="Email" required
+        class="w-full border p-3 rounded-lg focus:outline-hotel" />
+      <input type="password" id="password" placeholder="Пароль" required
+        class="w-full border p-3 rounded-lg focus:outline-hotel" />
+      <button type="submit" id="submitBtn"
+        class="w-full bg-hotel-dark text-white py-3 rounded-lg hover:bg-hotel transition">
+        Войти
+      </button>
+    </form>
+
+    <p id="message" class="mt-4 text-center text-sm text-red-600"></p>
+  </div>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

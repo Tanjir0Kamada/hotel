@@ -1,0 +1,12 @@
+{
+  "name": "hotel",
+  "version": "1.0.0",
+  "description": "Веб-приложение для гостиницы (Express + Firebase + Tailwind)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
